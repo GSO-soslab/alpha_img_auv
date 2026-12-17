@@ -70,10 +70,11 @@ git clone --single-branch --branch jazzy-devel https://github.com/GSO-soslab/sto
 git clone --single-branch --branch jazzy-devel https://github.com/uri-ocean-robotics/mvp_control
 git clone --single-branch --branch jazzy-devel https://github.com/uri-ocean-robotics/mvp_mission
 git clone --single-branch --branch jazzy-devel https://github.com/uri-ocean-robotics/mvp_utilities.git
-git clone --single-branch --branch jazzy-devel https://github.com/GSO-soslab/world_of_stonefish
+git clone --single-branch --branch jazzy-devel-alpha-img https://github.com/GSO-soslab/world_of_stonefish
+git clone --single-branch --branch jazzy-devel https://github.com/GSO-soslab/cerulean_omniscan450fs
 ```
 
-**stonefish_ros2** is the ROS2 interface for Stonefish simulator.
+**stonefish_ros2** is the ROS2 interface for Stonefish simulator. The `alpha_img` vehicle and the `ocean_img` world are on the `jazzy-devel-alpha-img` branch of **world_of_stonefish**, not yet on its `jazzy-devel`. **cerulean_omniscan450fs** has the Omniscan 450 FS driver and the bridge that simulates it in Stonefish; `simulation.launch.py` does not start without it.
 
 ### Hardware drivers (Not needed for simulation)
 - Clone **mvp_hardware_drivers** repo which include other hardware related source code, sensor drivers, and other utilities.
