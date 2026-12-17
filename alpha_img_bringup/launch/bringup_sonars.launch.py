@@ -43,7 +43,7 @@ def generate_launch_description():
     # Cerulean multibeam sonar
     mbes = include('cerulean_sonar_mbes.launch.py', IfCondition(LaunchConfiguration('mbes')))
 
-    # Cerulean Omniscan 450 FS (off by default until its Jazzy driver is available)
+    # Cerulean Omniscan 450 FS, cerulean_omniscan450fs_driver (off by default until installed)
     fs450 = include('cerulean_fs450.launch.py', IfCondition(LaunchConfiguration('fs450')))
 
     return LaunchDescription([

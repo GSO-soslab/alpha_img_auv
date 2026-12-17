@@ -27,6 +27,7 @@ def generate_launch_description():
         )
 
     stonefish_driver_param_file = os.path.join(robot_param_path, 'sim_params.yaml') 
+    fs450_param_file = os.path.join(robot_param_path, 'sensors', 'cerulean_fs450.yaml')
 
     return LaunchDescription([
         # simulation node
@@ -84,6 +85,34 @@ def generate_launch_description():
             ],
             parameters=[
                 {'frame_id': robot_name + '/world'}]
-        )
+        ),
+
+        # Cerulean Omniscan 450 FS, port unit: the driver's topics from the Stonefish FLS
+        # fs450_port_sf (one beam). Same node name and settings as the real driver, so
+        # /alpha_img/fs450_port/* looks the same in simulation. range_* must match the
+        # sensor in world_of_stonefish vehicles/alpha_img.scn. See docs/fs450_sim.md.
+        Node(
+            package="cerulean_omniscan450fs_stonefish",
+            executable="stonefish_bridge",
+            namespace=robot_name,
+            name="fs450_port",
+            parameters=[
+                fs450_param_file,
+                {'stonefish.range_min_m': 0.1, 'stonefish.range_max_m': 5.0},
+            ],
+            remappings=[('image', 'stonefish/fs450_port/image')],
+        ),
+
+        # Its profiles as a scrolling image, /alpha_img/fs450_port/waterfall
+        Node(
+            package="cerulean_omniscan450fs_driver",
+            executable="profile_waterfall",
+            namespace=robot_name,
+            name="fs450_port_waterfall",
+            remappings=[
+                ('profile', 'fs450_port/profile'),
+                ('waterfall', 'fs450_port/waterfall'),
+            ],
+        ),
 
     ])

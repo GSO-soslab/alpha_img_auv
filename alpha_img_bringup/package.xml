@@ -27,6 +27,8 @@
   <exec_depend>gps_tools</exec_depend>
   <exec_depend>nucleus_driver_ros2</exec_depend>
   <exec_depend>cerulean_surveyor_driver</exec_depend>
+  <exec_depend>cerulean_omniscan450fs_driver</exec_depend>
+  <exec_depend>cerulean_omniscan450fs_stonefish</exec_depend>
   <exec_depend>mvp_acomm_utilities</exec_depend>
   <exec_depend>evologics_ros</exec_depend>
   <exec_depend>mvp_c2</exec_depend>
