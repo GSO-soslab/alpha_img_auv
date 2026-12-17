@@ -1,0 +1,51 @@
+# Cerulean Omniscan 450 FS forward-scan sonar, port unit.
+# Driver: cerulean_omniscan450fs_driver (https://github.com/GSO-soslab/cerulean_omniscan450fs).
+# Specifications: docs/fs450.md. Simulation: docs/fs450_sim.md.
+#
+# The key names one unit (namespace alpha_img, node fs450_port). The same file is given to
+# the Stonefish bridge in simulation, so detection behaves the same there (interface.* is
+# ignored by the bridge). Every setting and its default is listed in the driver's
+# config/omniscan450fs_driver.yaml; only the ones that matter here are repeated.
+# A second unit on the other side is planned: copy the block as /alpha_img/fs450_stbd
+# with its own ip_address and frame_id.
+/alpha_img/fs450_port:
+  ros__parameters:
+    interface:
+      # TODO: set to the address configured on the sonar. Not from Cerulean's documentation.
+      ip_address: "192.168.194.90"
+      port: 51200
+
+    configuration:
+      frame_id: "alpha_img/fs450_port_link"
+      # Scanned window in metres from the transducer (published maximum range 120 m).
+      # The simulated sensor (fs450_port_sf in world_of_stonefish) covers the same window,
+      # change both together.
+      start_m: 0.0
+      length_m: 5.0
+      num_samples: 600
+      # 0 = as fast as the sonar allows (published maximum 20 Hz)
+      ping_rate_hz: 0.0
+      # -1 = automatic, 0-7 fixed
+      gain_index: -1
+
+    topics:
+      publish_profile: true
+      publish_range: true
+      publish_scan: false
+
+    detection:
+      method: "threshold"
+      reference: "leading_edge"
+      # Nothing nearer is detected. Cerulean gives 5 m as the far field.
+      min_range_m: 1.0
+
+# /alpha_img/fs450_stbd:
+#   ros__parameters:
+#     interface:
+#       ip_address: "192.168.194.91"
+#       port: 51200
+#     configuration:
+#       frame_id: "alpha_img/fs450_stbd_link"
+#       start_m: 0.0
+#       length_m: 5.0
+#       num_samples: 600

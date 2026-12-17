@@ -70,10 +70,11 @@ git clone --single-branch --branch jazzy-devel https://github.com/GSO-soslab/sto
 git clone --single-branch --branch jazzy-devel https://github.com/uri-ocean-robotics/mvp_control
 git clone --single-branch --branch jazzy-devel https://github.com/uri-ocean-robotics/mvp_mission
 git clone --single-branch --branch jazzy-devel https://github.com/uri-ocean-robotics/mvp_utilities.git
-git clone --single-branch --branch jazzy-devel https://github.com/GSO-soslab/world_of_stonefish
+git clone --single-branch --branch jazzy-devel-alpha-img https://github.com/GSO-soslab/world_of_stonefish
+git clone --single-branch --branch jazzy-devel https://github.com/GSO-soslab/cerulean_omniscan450fs
 ```
 
-**stonefish_ros2** is the ROS2 interface for Stonefish simulator.
+**stonefish_ros2** is the ROS2 interface for Stonefish simulator. The `alpha_img` vehicle and the `ocean_img` world are on the `jazzy-devel-alpha-img` branch of **world_of_stonefish**, not yet on its `jazzy-devel`. **cerulean_omniscan450fs** has the Omniscan 450 FS driver and the bridge that simulates it in Stonefish; `simulation.launch.py` does not start without it.
 
 ### Hardware drivers (Not needed for simulation)
 - Clone **mvp_hardware_drivers** repo which include other hardware related source code, sensor drivers, and other utilities.
@@ -134,6 +135,8 @@ The imaging payload runs on the Jetson, the navigation sensors on the Pi.
 ros2 launch alpha_img_bringup bringup_sonars.launch.py   # Ping360 MSIS + Oculus FLS
 ros2 launch alpha_img_bringup bringup_camera.launch.py   # DWE fisheye camera (usb_cam)
 ```
+
+The Cerulean Omniscan 450 FS is described in [docs/fs450.md](docs/fs450.md). Its driver is [cerulean_omniscan450fs](https://github.com/GSO-soslab/cerulean_omniscan450fs); `bringup_sonars.launch.py fs450:=true` starts it and is off by default until the sonar is installed. In simulation it is a one-beam Stonefish FLS bridged by `cerulean_omniscan450fs_stonefish`, see [docs/fs450_sim.md](docs/fs450_sim.md).
 
 ## Citation
 
